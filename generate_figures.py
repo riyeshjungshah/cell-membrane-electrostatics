@@ -51,4 +51,38 @@ ax.set_xlabel(r'Time $t$ (ms)', fontsize=11)
 ax.set_ylabel(r'Membrane Voltage $V_m(t)$ (mV)', fontsize=11)
 ax.set_title('Transmembrane Voltage Response Under Four Prescribed Currents', fontsize=12)
 ax.set_xlim(0, 40)
-ax.grid(True)
+ax.grid(True, linestyle=':', alpha=0.6)
+ax.legend(frameon=True, fontsize=9.5, loc='upper left')
+plt.tight_layout()
+plt.savefig('fig_four_cases.png', dpi=300, bbox_inches='tight', facecolor='white')
+plt.close()
+
+# Plot 2: Aligned sinusoidal current and membrane voltage
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.0, 5.2), sharex=True)
+
+# Top panel: driving current I(t)
+ax1.plot(t_ms, I_case4 * 1e12, color='#9E3A3A', lw=2.0)
+ax1.axhline(0, color='black', lw=0.8, alpha=0.5)
+ax1.set_ylabel(r'Current $I(t)$ (pA)', fontsize=11)
+ax1.set_title('Sinusoidal Current Input and Phase-Lagged Voltage Response', fontsize=12)
+ax1.grid(True, linestyle=':', alpha=0.6)
+
+# Bottom panel: voltage response V_m(t)
+ax2.plot(t_ms, V_case4 * 1e3, color='#1f77b4', lw=2.0)
+ax2.axhline(V_0 * 1e3, color='black', lw=0.8, ls='--', alpha=0.6, label=r'$V_0 = -70.0\ \mathrm{mV}$')
+ax2.set_xlabel(r'Time $t$ (ms)', fontsize=11)
+ax2.set_ylabel(r'Membrane Voltage $V_m(t)$ (mV)', fontsize=11)
+ax2.set_xlim(0, 40)
+ax2.grid(True, linestyle=':', alpha=0.6)
+ax2.legend(frameon=True, fontsize=9.5, loc='upper right')
+
+# Quarter-period vertical reference lines (every 5 ms)
+for q in [5, 10, 15, 20, 25, 30, 35]:
+    ax1.axvline(q, color='gray', ls=':', lw=0.9, alpha=0.7)
+    ax2.axvline(q, color='gray', ls=':', lw=0.9, alpha=0.7)
+
+plt.tight_layout()
+plt.savefig('fig_sinusoidal_response.png', dpi=300, bbox_inches='tight', facecolor='white')
+plt.close()
+
+print("Saved fig_four_cases.png and fig_sinusoidal_response.png successfully.")
